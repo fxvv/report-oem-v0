@@ -117,13 +117,13 @@ Preparazione: tenere sul telefono una ventina di foto di prova (alcune scattate 
 | # | Passo | Esito atteso | iPhone | Android | Note |
 | --- | --- | --- | --- | --- | --- |
 | 11.1 | Aprire un rapporto nuovo e guardare la scheda in alto. | Impianto, Tipologia, Coordinate, Committente, Sede e P.IVA risultano «DA COMPILARE» (in rosso); la potenza «Non indicata». Il codice del rapporto inizia con `XXX-R-` finché l'impianto non è scelto. | ☐ | ☐ | |
-| 11.2 | Sezione 1, gruppo «Impianto e committente»: aprire i menu. | Partono vuoti con «— Seleziona —». Impianto: solo «FI01A2MEL»; Tipologia: «Fotovoltaico», «Eolico»; Committente: «ENERGY ITALIA 9»; Sede: «Via Giacomo Puccini 3, 20121 Milano (MI)»; P.IVA: «01776210765». Tutti con *. | ☐ | ☐ | |
+| 11.2 | Sezione 1, gruppo «Impianto e committente»: aprire i menu. | Partono vuoti con «— Seleziona —». Impianto: «FI01A2MEL», «Gioia del Colle»; Tipologia: «Fotovoltaico», «Eolico»; Committente: «ENERGY ITALIA 9», «S. & Z.»; Sede: «Via Giacomo Puccini 3, 20121 Milano (MI)», «Corso Francesco Bucci 78/H, 86100 Campobasso (CB)»; P.IVA: «01776210765», «01663940706». Tutti con *. Scegliendo una voce, gli altri menu non cambiano. | ☐ | ☐ | |
 | 11.3 | Toccare il campo Potenza (kWp). | Si apre la tastiera numerica; il campo non ha *. | ☐ | ☐ | |
 | 11.4 | Scrivere `998,5`, poi `1.000`. | Subito, senza premere «Verifica»: «Inserisci solo cifre, senza decimali né separatori». | ☐ | ☐ | |
 | 11.5 | Scrivere `998`. | Il messaggio sparisce. | ☐ | ☐ | |
 | 11.6 | Nelle coordinate scrivere un formato in gradi-primi-secondi (es. `45°27'51"N 9°11'25"E`), poi un formato decimale. | Entrambi accettati, senza messaggi di formato. | ☐ | ☐ | |
 | 11.7 | Lasciare vuoto un menu e premere «Verifica». | Il campo è nell'elenco della sezione 1; il pulsante in basso offre solo «Scarica bozza PDF». | ☐ | ☐ | |
-| 11.8 | Scegliere tutte le voci. | La scheda in alto mostra i valori scelti; il codice del rapporto inizia con `EI9-R-`. | ☐ | ☐ | |
+| 11.8 | Scegliere tutte le voci. | La scheda in alto mostra i valori scelti; il codice del rapporto dipende dall'impianto scelto: inizia con `EI9-R-` per «FI01A2MEL», con `S&Z-R-` per «Gioia del Colle». | ☐ | ☐ | |
 | 11.9 | Con il rapporto firmato, cambiare la tipologia. | Compare «I dati sono cambiati dopo la firma: firma di nuovo». | ☐ | ☐ | |
 | 11.10 | Aprire su questo telefono una bozza salvata con la versione precedente (o importare un file di bozza esportato prima dell'aggiornamento). | Si apre senza errori; i nuovi campi sono vuoti e richiesti da «Verifica»; firma e revisione restano quelle di prima finché non si compilano. | ☐ | ☐ | |
 
