@@ -19,6 +19,7 @@ import { improntaContenuto, statoFirma, prossimaRevisione } from '../js/revision
 import { leggiFileBozza, creaFileBozza, FORMATO_BOZZA, VERSIONE_FORMATO_BOZZA } from '../js/bozza.js';
 import { creaDocumentoPdf } from '../js/pdf-documento.js';
 import { codiceDaDati } from '../js/codice.js';
+import { nomeFilePdf, nomeFileBozza } from '../js/formati.js';
 import { RADICE, bozzaEsempio, generatoreId, testiPdf } from './aiuti.js';
 
 const PERCORSI = ['s1.impianto.codice', 's1.impianto.tipologia', 's1.impianto.coordinate', 's1.committente.nome', 's1.committente.sede', 's1.committente.piva'];
@@ -30,11 +31,14 @@ const rifirma = (dati) => {
 };
 
 test('menu dalla configurazione: impianto, tipologia, committente, sede, P.IVA', () => {
-  assert.deepEqual(opzioniImpianti(), [{ valore: 'EI9', testo: 'FI01A2MEL' }]);
+  assert.deepEqual(opzioniImpianti(), [
+    { valore: 'EI9', testo: 'FI01A2MEL' },
+    { valore: 'S&Z', testo: 'Gioia del Colle' },
+  ]);
   assert.deepEqual(opzioniTipologie(), ['Fotovoltaico', 'Eolico']);
-  assert.deepEqual(opzioniCommittenti(), ['ENERGY ITALIA 9']);
-  assert.deepEqual(opzioniSedi(), ['Via Giacomo Puccini 3, 20121 Milano (MI)']);
-  assert.deepEqual(opzioniPartiteIva(), ['01776210765']);
+  assert.deepEqual(opzioniCommittenti(), ['ENERGY ITALIA 9', 'S. & Z.']);
+  assert.deepEqual(opzioniSedi(), ['Via Giacomo Puccini 3, 20121 Milano (MI)', 'Corso Francesco Bucci 78/H, 86100 Campobasso (CB)']);
+  assert.deepEqual(opzioniPartiteIva(), ['01776210765', '01663940706']);
 });
 
 test('per aggiungere un impianto o un committente basta la configurazione', () => {
@@ -43,8 +47,8 @@ test('per aggiungere un impianto o un committente basta la configurazione', () =
     impianti: [...CONFIG.impianti, { codice: 'EI8', nome: 'IMPIANTO DI PROVA' }],
     committenti: [...CONFIG.committenti, { nome: 'ACME SPV', sede: 'Via Prova 1, 00100 Roma (RM)', piva: '12345678903' }],
   };
-  assert.deepEqual(opzioniImpianti(config).map((o) => o.testo), ['FI01A2MEL', 'IMPIANTO DI PROVA']);
-  assert.deepEqual(opzioniCommittenti(config), ['ENERGY ITALIA 9', 'ACME SPV']);
+  assert.deepEqual(opzioniImpianti(config).map((o) => o.testo), ['FI01A2MEL', 'Gioia del Colle', 'IMPIANTO DI PROVA']);
+  assert.deepEqual(opzioniCommittenti(config), ['ENERGY ITALIA 9', 'S. & Z.', 'ACME SPV']);
   const { dati } = bozzaEsempio();
   dati.s1.impianto.codice = 'EI8';
   dati.s1.committente = { nome: 'ACME SPV', sede: 'Via Prova 1, 00100 Roma (RM)', piva: '12345678903' };
@@ -53,6 +57,36 @@ test('per aggiungere un impianto o un committente basta la configurazione', () =
   assert.equal(codiceDaDati(dati), 'EI8-R-20261027-EM01');
   // con la configurazione del repository gli stessi valori non sono ammessi
   assert.match(errore(dati, 's1.impianto.codice').messaggio, /valore non ammesso/);
+});
+
+test('impianto S&Z e committente S. & Z.: nessun errore, «&» corretto in codice, testata, PDF e nomi dei file', () => {
+  const { dati, immagini } = bozzaEsempio();
+  dati.s1.impianto.codice = 'S&Z';
+  dati.s1.impianto.tipologia = 'Fotovoltaico';
+  dati.s1.committente = { nome: 'S. & Z.', sede: 'Corso Francesco Bucci 78/H, 86100 Campobasso (CB)', piva: '01663940706' };
+  assert.deepEqual(errori(rifirma(dati)), []);
+
+  const codice = codiceDaDati(dati);
+  assert.equal(codice, 'S&Z-R-20261027-EM01');
+  const testata = Object.fromEntries(datiImpiantoCommittente(dati).map((v) => [v.etichetta, v.valore]));
+  assert.equal(testata.Impianto, 'S&Z – Gioia del Colle');
+  assert.equal(testata.Committente, 'S. & Z.');
+
+  const doc = creaDocumentoPdf(dati, { immagini, firmaValida: true, generatoIl: new Date(2026, 9, 30, 10, 0) });
+  const testi = testiPdf(doc.content);
+  const valore = (etichetta) => testi[testi.indexOf(etichetta) + 1];
+  assert.equal(valore('Codice rapporto'), 'S&Z-R-20261027-EM01');
+  assert.equal(valore('Impianto'), 'S&Z – Gioia del Colle');
+  assert.equal(valore('Committente'), 'S. & Z.');
+  const intestazione = testiPdf(doc.header(1, 9)).join(' ');
+  assert.match(intestazione, /S&Z-R-20261027-EM01/);
+  assert.match(intestazione, /Impianto: S&Z – Gioia del Colle .*Committente: S\. & Z\./);
+  const piede = testiPdf(doc.footer(1, 9)).join(' ');
+  assert.match(piede, /S\. & Z\. – Corso Francesco Bucci 78\/H, 86100 Campobasso \(CB\) – P\.IVA 01663940706/);
+  assert.doesNotMatch([...testi, intestazione, piede, doc.info.title].join(' '), /&amp;|%26/);
+
+  assert.equal(nomeFilePdf({ codice, revisione: 0, oggetto: 'Sopralluogo' }), 'S&Z-R-20261027-EM01 rev0 - Sopralluogo.pdf');
+  assert.equal(nomeFileBozza(codice, new Date(2026, 9, 30, 10, 0)), 'S&Z-R-20261027-EM01 bozza 20261030-1000.json');
 });
 
 test('i menu sono indipendenti: si può scegliere qualsiasi combinazione presente in anagrafica', () => {

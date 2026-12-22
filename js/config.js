@@ -13,9 +13,15 @@
 export const CONFIG = congela({
   // Impianti: il codice interno entra nel codice del rapporto (es. EI9-R-20261030-AB01),
   // il nome è quello mostrato nel menu.
-  impianti: [{ codice: 'EI9', nome: 'FI01A2MEL' }],
+  impianti: [
+    { codice: 'EI9', nome: 'FI01A2MEL' },
+    { codice: 'S&Z', nome: 'Gioia del Colle' },
+  ],
   // Committenti (SPV): nome, sede e partita IVA.
-  committenti: [{ nome: 'ENERGY ITALIA 9', sede: 'Via Giacomo Puccini 3, 20121 Milano (MI)', piva: '01776210765' }],
+  committenti: [
+    { nome: 'ENERGY ITALIA 9', sede: 'Via Giacomo Puccini 3, 20121 Milano (MI)', piva: '01776210765' },
+    { nome: 'S. & Z.', sede: 'Corso Francesco Bucci 78/H, 86100 Campobasso (CB)', piva: '01663940706' },
+  ],
   // Tipologie di impianto proposte nel menu.
   tipologieImpianto: ['Fotovoltaico', 'Eolico'],
   destinatarioFoto: '«nome ed e-mail»',

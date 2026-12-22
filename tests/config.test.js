@@ -38,8 +38,14 @@ test('anagrafica: segnaposto, valori vuoti ed elenchi vuoti sono segnalati', () 
 });
 
 test('configurazione del repository: anagrafica completa', () => {
-  assert.deepEqual(CONFIG.impianti, [{ codice: 'EI9', nome: 'FI01A2MEL' }]);
-  assert.deepEqual(CONFIG.committenti, [{ nome: 'ENERGY ITALIA 9', sede: 'Via Giacomo Puccini 3, 20121 Milano (MI)', piva: '01776210765' }]);
+  assert.deepEqual(CONFIG.impianti, [
+    { codice: 'EI9', nome: 'FI01A2MEL' },
+    { codice: 'S&Z', nome: 'Gioia del Colle' },
+  ]);
+  assert.deepEqual(CONFIG.committenti, [
+    { nome: 'ENERGY ITALIA 9', sede: 'Via Giacomo Puccini 3, 20121 Milano (MI)', piva: '01776210765' },
+    { nome: 'S. & Z.', sede: 'Corso Francesco Bucci 78/H, 86100 Campobasso (CB)', piva: '01663940706' },
+  ]);
   assert.deepEqual(CONFIG.tipologieImpianto, ['Fotovoltaico', 'Eolico']);
   const chiavi = campiConfigMancanti(CONFIG).map((m) => m.chiave);
   assert.ok(chiavi.every((c) => c === 'destinatarioFoto'), `solo il destinatario può mancare (${chiavi})`);
